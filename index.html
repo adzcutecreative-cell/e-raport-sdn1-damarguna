@@ -57,7 +57,7 @@ label{font-size:12px;font-weight:800;color:#405149;display:grid;gap:6px}input,se
 <script>
 'use strict';
 const KEY='erapor-sdn1-damarguna-v1';
-const SUBJECTS=['Pendidikan Agama dan Budi Pekerti','Pendidikan Pancasila','Bahasa Indonesia','Matematika','Ilmu Pengetahuan Alam dan Sosial (IPAS)','Pendidikan Jasmani, Olahraga, dan Kesehatan','Seni dan Budaya','Bahasa Inggris','Muatan Lokal'];
+const SUBJECTS=['Pendidikan Agama dan Budi Pekerti','Pendidikan Pancasila','Bahasa Indonesia','Matematika','Ilmu Pengetahuan Alam dan Sosial (IPAS)','Pendidikan Jasmani, Olahraga, dan Kesehatan','Seni dan Budaya','Bahasa Inggris','Muatan Lokal Bahasa dan Sastra Sunda','Muatan Lokal Bahasa Cirebon'];
 const DIMENSIONS=['Keimanan dan Ketakwaan terhadap Tuhan Yang Maha Esa','Kewargaan','Penalaran Kritis','Kreativitas','Kolaborasi','Kemandirian','Kesehatan','Komunikasi'];
 const MENUS=[['dashboard','Dashboard'],['siswa','Data Siswa'],['ptk','Data PTK'],['nilai','Input Nilai'],['kokurikuler','Kokurikuler'],['ekskul','Ekskul & Kehadiran'],['leger','Leger Nilai'],['cetak','Cetak Rapor'],['pengaturan','Pengaturan & Backup']];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -69,7 +69,7 @@ function defaultState(){return{
 }}
 let state=load();let current='dashboard';let editingStudent=null;let editingPtk=null;
 let ui={rombel:'kelas-1',subject:SUBJECTS[3],student:'',legerRombel:'kelas-1',search:''};
-function load(){try{const raw=localStorage.getItem(KEY);if(!raw)return defaultState();const s=JSON.parse(raw);const d=defaultState();return{...d,...s,settings:{...d.settings,...s.settings}}}catch(e){return defaultState()}}
+function load(){try{const raw=localStorage.getItem(KEY);if(!raw)return defaultState();const s=JSON.parse(raw);const d=defaultState();const merged={...d,...s,settings:{...d.settings,...s.settings}};if(Array.isArray(merged.subjects)){merged.subjects=merged.subjects.flatMap(m=>m==='Muatan Lokal'?['Muatan Lokal Bahasa dan Sastra Sunda','Muatan Lokal Bahasa Cirebon']:[m]);merged.subjects=[...new Set(merged.subjects)]}return merged}catch(e){return defaultState()}}
 function save(msg){localStorage.setItem(KEY,JSON.stringify(state));if(msg)toast(msg)}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 function studentsIn(rombel){return state.students.filter(s=>s.rombel===rombel).sort((a,b)=>a.name.localeCompare(b.name,'id'))}
